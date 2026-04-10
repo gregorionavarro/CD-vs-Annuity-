@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Truemate | CD vs Annuity — National Life</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#090c0e;--bg2:#111519;--bg3:#181d23;
+  --border:#262e38;--border2:#2e3848;
+  --accent:#00e5a0;--accent2:#00b8d9;--amber:#f0a030;
+  --red:#e05050;--red-bg:rgba(224,80,80,.1);--red-bd:rgba(224,80,80,.25);
+  --green-bg:rgba(0,229,160,.08);--green-bd:rgba(0,229,160,.22);
+  --ink:#e2e8f0;--ink2:#8a9bb0;--ink3:#48586a;
+  --shadow:0 4px 28px rgba(0,0,0,.5);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;min-height:100vh;font-size:115%}
+body::before{content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(0,229,160,.022) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(0,229,160,.022) 1px,transparent 1px);
+  background-size:48px 48px;pointer-events:none;z-index:0}
+
+/* LIGHT */
+body.light{--bg:#f5f3ee;--bg2:#fff;--bg3:#f0ece4;--border:#ddd8ce;--border2:#ccc7bc;
+  --accent:#1a7a4a;--accent2:#0e7a9a;--amber:#b06020;--red:#b84040;
+  --red-bg:rgba(184,64,64,.08);--red-bd:rgba(184,64,64,.2);
+  --green-bg:rgba(26,122,74,.07);--green-bd:rgba(26,122,74,.2);
+  --ink:#1a1714;--ink2:#5a504a;--ink3:#9a9088;--shadow:0 2px 16px rgba(0,0,0,.1)}
+body.light::before{background-image:linear-gradient(rgba(0,0,0,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.04) 1px,transparent 1px)}
+body.light nav{background:rgba(245,243,238,.95)}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;background:rgba(9,12,14,.92);
+  backdrop-filter:blur(24px);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;padding:0 1.8rem;height:56px;gap:1rem}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:900;color:var(--ink);flex-shrink:0}
+.logo em{color:var(--accent);font-style:normal}
+.nav-right{display:flex;align-items:center;gap:.6rem}
+.nlg-badge{background:rgba(240,160,48,.12);border:1px solid rgba(240,160,48,.25);
+  color:var(--amber);font-size:.62rem;font-weight:700;padding:3px 10px;border-radius:20px;
+  text-transform:uppercase;letter-spacing:.06em}
+.theme-btn{width:32px;height:32px;border-radius:50%;background:var(--bg3);
+  border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:.9rem;transition:all .2s}
+.theme-btn:hover{border-color:var(--accent)}
+
+/* MAIN LAYOUT */
+.wrap{max-width:1100px;margin:0 auto;padding:2rem 1.5rem 4rem;position:relative;z-index:1}
+
+/* HEADER */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.63rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.14em;color:var(--accent);margin-bottom:.7rem}
+.eyebrow::before{content:'';width:18px;height:2px;background:var(--accent);border-radius:1px}
+.page-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4.5vw,3.2rem);
+  font-weight:900;letter-spacing:-.5px;line-height:1.1;margin-bottom:.6rem}
+.page-sub{color:var(--ink2);font-size:.9rem;line-height:1.65;max-width:560px;margin-bottom:1.8rem}
+
+/* CONTROLS CARD */
+.controls{background:var(--bg2);border:1px solid var(--border);border-radius:16px;
+  padding:1.5rem;margin-bottom:1.5rem;box-shadow:var(--shadow)}
+.controls-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+@media(max-width:720px){.controls-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.controls-grid{grid-template-columns:1fr}}
+
+.field-label{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--ink3);margin-bottom:.4rem;display:flex;align-items:center;gap:5px}
+.inp{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:9px;
+  padding:10px 13px;color:var(--ink);font-family:'DM Mono',monospace;font-size:.95rem;
+  outline:none;transition:border-color .2s}
+.inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,229,160,.1)}
+.inp option{background:var(--bg3)}
+select.inp{cursor:pointer}
+
+.cd-rate-wrapper{position:relative}
+.cd-rate-wrapper .inp{padding-right:36px}
+.cd-rate-wrapper::after{content:'%';position:absolute;right:13px;top:50%;transform:translateY(-50%);
+  color:var(--ink3);font-size:.85rem;font-family:'DM Mono',monospace;pointer-events:none}
+
+/* CALC BUTTON */
+.calc-btn{width:100%;margin-top:1rem;padding:13px;border:none;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#09090e;
+  font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;
+  transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.calc-btn:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(0,229,160,.35)}
+
+/* RESULTS AREA */
+.results{display:none}
+.results.show{display:block}
+
+/* SUMMARY STRIP */
+.summary-strip{display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;
+  align-items:stretch;margin-bottom:1.5rem}
+@media(max-width:600px){.summary-strip{grid-template-columns:1fr}}
+.summary-box{border-radius:14px;overflow:hidden}
+.summary-box.cd{border:2px solid var(--red-bd);background:var(--red-bg)}
+.summary-box.ann{border:2px solid var(--green-bd);background:var(--green-bg)}
+.sb-head{padding:.7rem 1.1rem;font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em}
+.summary-box.cd .sb-head{color:var(--red);border-bottom:1px solid var(--red-bd)}
+.summary-box.ann .sb-head{color:var(--accent);border-bottom:1px solid var(--green-bd)}
+.sb-body{padding:1rem 1.1rem}
+.sb-main-val{font-family:'DM Mono',monospace;font-size:1.8rem;font-weight:600;line-height:1;margin-bottom:.3rem}
+.summary-box.cd .sb-main-val{color:var(--red)}
+.summary-box.ann .sb-main-val{color:var(--accent)}
+.sb-main-lbl{font-size:.68rem;color:var(--ink3);margin-bottom:.8rem}
+.sb-row{display:flex;justify-content:space-between;font-size:.78rem;
+  padding:.3rem 0;border-bottom:1px dashed var(--border)}
+.sb-row:last-child{border-bottom:none}
+.sb-lbl{color:var(--ink3)}
+.sb-val{font-family:'DM Mono',monospace;font-weight:600}
+.vs-circle{display:flex;align-items:center;justify-content:center;flex-direction:column;
+  gap:.2rem;flex-shrink:0}
+.vs-badge{width:52px;height:52px;border-radius:50%;background:var(--bg3);
+  border:2px solid var(--border);display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:.9rem;color:var(--ink3)}
+.vs-diff{background:var(--green-bg);border:1px solid var(--green-bd);border-radius:8px;
+  padding:.4rem .7rem;text-align:center;font-size:.7rem;color:var(--accent);font-weight:700}
+@media(max-width:600px){.vs-circle{flex-direction:row;gap:.5rem}}
+
+/* WIN BADGES */
+.win-label{display:inline-flex;align-items:center;gap:4px;font-size:.6rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:.07em;padding:2px 8px;border-radius:8px;margin-top:.4rem}
+.win-label.ann{background:var(--green-bg);color:var(--accent);border:1px solid var(--green-bd)}
+.win-label.cd{background:var(--red-bg);color:var(--red);border:1px solid var(--red-bd)}
+
+/* FEATURE COMPARISON */
+.feature-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;
+  overflow:hidden;margin-bottom:1.5rem;box-shadow:var(--shadow)}
+.fc-head{padding:.9rem 1.3rem;border-bottom:1px solid var(--border);
+  font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:900;
+  display:flex;align-items:center;justify-content:space-between}
+.feature-table{width:100%;border-collapse:collapse}
+.feature-table th{padding:9px 14px;font-size:.6rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.1em;color:var(--ink3);background:var(--bg3);border-bottom:1px solid var(--border2)}
+.feature-table th:not(:first-child){text-align:center}
+.feature-table td{padding:11px 14px;border-bottom:1px solid var(--border);font-size:.82rem}
+.feature-table td:not(:first-child){text-align:center;vertical-align:middle}
+.feature-table tr:last-child td{border-bottom:none}
+.feature-table tr:hover{background:rgba(255,255,255,.02)}
+.feature-table tr.highlight{background:rgba(0,229,160,.04)}
+.feat-name{font-weight:500;color:var(--ink)}
+.feat-sub{font-size:.7rem;color:var(--ink3);margin-top:1px}
+.check{color:var(--accent);font-size:1rem;font-weight:700}
+.cross{color:var(--red);font-size:.85rem}
+.partial{color:var(--amber);font-size:.78rem}
+
+/* YEAR TABLE */
+.year-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;
+  overflow:hidden;margin-bottom:1.5rem;box-shadow:var(--shadow)}
+.yc-head{padding:.9rem 1.3rem;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.yc-title{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:900}
+.year-table{width:100%;border-collapse:collapse;font-size:.8rem}
+.year-table thead tr{background:var(--bg3);border-bottom:1px solid var(--border2)}
+.year-table th{padding:8px 12px;font-size:.6rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--ink3);text-align:right}
+.year-table th:first-child{text-align:left}
+.year-table td{padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;
+  font-family:'DM Mono',monospace}
+.year-table td:first-child{text-align:left;font-family:'DM Sans',sans-serif;color:var(--ink)}
+.year-table tr:last-child td{border-bottom:none}
+.year-table tr.milestone{background:rgba(0,229,160,.05)}
+.year-table tr.milestone td{font-weight:600}
+.cd-col{color:var(--red)}
+.ann-col{color:var(--accent)}
+.diff-col{color:var(--amber)}
+
+/* CHART BARS */
+.chart-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;
+  padding:1.3rem 1.5rem;margin-bottom:1.5rem;box-shadow:var(--shadow)}
+.chart-bar-row{display:grid;grid-template-columns:60px 1fr 60px;gap:.8rem;align-items:center;margin-bottom:.7rem}
+.cbl{font-size:.7rem;color:var(--ink3);text-align:right}
+.cbr{font-family:'DM Mono',monospace;font-size:.72rem;font-weight:600;white-space:nowrap}
+.cbt{height:22px;background:var(--bg3);border-radius:5px;overflow:hidden;position:relative}
+.cbf{height:100%;border-radius:5px;transition:width 1s cubic-bezier(.4,0,.2,1);
+  display:flex;align-items:center;justify-content:center}
+.cbf span{font-size:.65rem;font-weight:700;color:#09090e;white-space:nowrap}
+
+/* CLOSING */
+.closing{background:linear-gradient(135deg,var(--bg3),var(--bg2));
+  border:1px solid var(--border2);border-radius:16px;
+  padding:2rem 2.5rem;text-align:center;position:relative;overflow:hidden;margin-top:1.5rem}
+.closing::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(0,229,160,.07),transparent 60%);pointer-events:none}
+.closing-text{font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,3vw,2rem);
+  font-weight:900;line-height:1.2;color:var(--ink);position:relative}
+.closing-text em{color:var(--accent);font-style:normal}
+.closing-sub{font-size:.84rem;color:var(--ink2);margin-top:.7rem;line-height:1.5;position:relative}
+
+.pill{display:inline-flex;align-items:center;font-size:.58rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:10px}
+.pill-green{background:var(--green-bg);color:var(--accent);border:1px solid var(--green-bd)}
+.pill-red{background:var(--red-bg);color:var(--red);border:1px solid var(--red-bd)}
+.pill-amber{background:rgba(240,160,48,.1);color:var(--amber);border:1px solid rgba(240,160,48,.25)}
+
+.btn-pdf{padding:12px 22px;border:none;border-radius:9px;font-family:'DM Sans',sans-serif;
+  font-size:.88rem;font-weight:600;cursor:pointer;transition:all .2s;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#09090e;
+  display:inline-flex;align-items:center;gap:7px}
+.btn-pdf:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(0,229,160,.35)}
+.btn-reset{padding:12px 22px;border:1px solid var(--border);border-radius:9px;
+  background:var(--bg3);color:var(--ink2);font-family:'DM Sans',sans-serif;
+  font-size:.88rem;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-reset:hover{border-color:var(--ink2);color:var(--ink)}
+
+.disclaimer{background:rgba(224,80,80,.05);border:1px solid rgba(224,80,80,.12);
+  border-radius:10px;padding:.9rem 1.1rem;font-size:.72rem;color:var(--ink3);
+  line-height:1.5;display:flex;gap:.7rem;margin-top:1.5rem}
+
+@media print{nav,button,.btn-pdf,.btn-reset{display:none!important}
+  body{background:#fff;color:#111}.closing{background:#f8f6f2}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">True<em>mate</em> <span style="font-size:.75rem;font-weight:400;color:var(--ink3)">by National Life Group</span></div>
+  <div class="nav-right">
+    <span class="nlg-badge">📈 National Life</span>
+    <div class="theme-btn" id="theme-btn" onclick="toggleTheme()">🌙</div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="eyebrow">Comparador Profesional</div>
+  <h1 class="page-title">CD del banco<br/>vs Annuity National Life</h1>
+  <p class="page-sub">Ingresa los datos del cliente y ve la diferencia en tiempo real — números exactos, año por año. Sin letra pequeña.</p>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <div class="controls-grid">
+
+      <div style="grid-column:1/-1;margin-bottom:.2rem">
+        <div class="field-label">👤 Nombre del cliente</div>
+        <input class="inp" type="text" id="client-name"
+          placeholder="Ej: Juan & Maria Gonzalez"
+          style="max-width:400px"/>
+      </div>
+
+      <div>
+        <div class="field-label">💰 Capital inicial</div>
+        <input class="inp" type="number" id="capital" value="100000" min="10000" step="5000"
+          placeholder="Ej: 100000" oninput="liveCalc()"/>
+      </div>
+
+      <div>
+        <div class="field-label">📅 Años de comparación</div>
+        <select class="inp" id="years" onchange="liveCalc()">
+          <option value="5">5 años</option>
+          <option value="7">7 años</option>
+          <option value="10" selected>10 años</option>
+          <option value="15">15 años</option>
+          <option value="20">20 años</option>
+          <option value="25">25 años</option>
+          <option value="30">30 años</option>
+        </select>
+      </div>
+
+      <div>
+        <div class="field-label">🏦 Tasa del CD bancario (%)</div>
+        <div class="cd-rate-wrapper">
+          <input class="inp" type="number" id="cd-rate" value="4.5" min="0.5" max="10" step="0.1"
+            oninput="liveCalc()"/>
+        </div>
+      </div>
+
+      <div>
+        <div class="field-label">📈 Estrategia Annuity</div>
+        <select class="inp" id="ann-strategy" onchange="liveCalc()">
+          <option value="conservative">🟢 Conservadora — 3–5% prom.</option>
+          <option value="balanced" selected>🟡 Balanceada — 6–7% prom.</option>
+          <option value="aggressive">🔴 Activa — 8–9% prom.</option>
+        </select>
+      </div>
+
+      <div>
+        <div class="field-label">💸 Tasa de impuesto (CD)</div>
+        <select class="inp" id="tax-rate" onchange="liveCalc()">
+          <option value="0.12">12% — Bracket bajo</option>
+          <option value="0.22" selected>22% — Bracket medio</option>
+          <option value="0.24">24% — Bracket medio-alto</option>
+          <option value="0.32">32% — Bracket alto</option>
+          <option value="0.37">37% — Bracket máximo</option>
+        </select>
+      </div>
+
+      <div>
+        <div class="field-label">👤 Edad del cliente</div>
+        <input class="inp" type="number" id="client-age" value="55" min="20" max="80"
+          oninput="liveCalc()"/>
+      </div>
+
+    </div>
+
+    <button class="calc-btn" onclick="calculate()">
+      ⚡ Calcular Comparación Completa
+    </button>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="results" id="results-section">
+
+    <!-- SUMMARY STRIP -->
+    <div class="summary-strip" id="summary-strip"></div>
+
+    <!-- CHART -->
+    <div class="chart-card">
+      <div class="sec-eye" style="font-size:.62rem;font-weight:700;text-transform:uppercase;
+        letter-spacing:.14em;color:var(--ink3);margin-bottom:1rem;display:flex;align-items:center;gap:10px">
+        Crecimiento acumulado<span style="flex:1;height:1px;background:var(--border)"></span>
+      </div>
+      <div id="chart-bars"></div>
+    </div>
+
+    <!-- FEATURE COMPARISON -->
+    <div class="feature-card">
+      <div class="fc-head">
+        ¿Qué más obtienes con la Annuity?
+        <span class="pill pill-amber">National Life</span>
+      </div>
+      <div style="overflow-x:auto">
+        <div style="font-size:.7rem;color:var(--ink3);margin-bottom:.6rem;display:flex;align-items:center;gap:5px">
+          <span style="background:rgba(0,184,217,.12);color:var(--accent2);border:1px solid rgba(0,184,217,.25);padding:2px 8px;border-radius:8px;font-weight:700;font-size:.6rem">💡 TIP</span>
+          Haz click en cualquier característica para explicársela al cliente
+        </div>
+        <table class="feature-table">
+          <thead>
+            <tr>
+              <th style="min-width:200px;text-align:left">Característica</th>
+              <th>🏦 CD Bancario</th>
+              <th>📈 Annuity NLG</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight" onclick="showFeatModal('impuesto')" style="cursor:pointer">
+              <td><div class="feat-name">Impuesto sobre intereses <span style="font-size:.6rem;color:var(--accent2)">▶ click</span></div><div class="feat-sub">¿Cuándo y cuánto pagas?</div></td>
+              <td><span class="cross">✗ Cada año</span><br/><span style="font-size:.7rem;color:var(--ink3)">1099 anual del banco</span></td>
+              <td><span class="check">✓ Solo al retirar</span><br/><span style="font-size:.7rem;color:var(--ink3)">Tax deferral total</span></td>
+            </tr>
+            <tr onclick="showFeatModal('riesgo')" style="cursor:pointer">
+              <td><div class="feat-name">Riesgo de pérdida <span style="font-size:.6rem;color:var(--accent2)">▶ click</span></div><div class="feat-sub">¿Puede bajar tu dinero?</div></td>
+              <td><span class="check">✓ FDIC $250K</span><br/><span style="font-size:.7rem;color:var(--ink3)">Gobierno garantiza hasta $250K</span></td>
+              <td><span class="check">✓ Piso 0% — nunca pierdes</span><br/><span style="font-size:.7rem;color:var(--ink3)">Si mercado cae, tú no pierdes nada</span></td>
+            </tr>
+            <tr class="highlight" onclick="showFeatModal('income')" style="cursor:pointer">
+              <td><div class="feat-name">Income garantizado de por vida <span style="font-size:.6rem;color:var(--accent2)">▶ click</span></div><div class="feat-sub">¿Tienes un "sueldo" en retiro?</div></td>
+              <td><span class="cross">✗ No incluido</span></td>
+              <td><span class="check">✓ Income rider disponible</span></td>
+            </tr>
+            <tr onclick="showFeatModal('death')" style="cursor:pointer">
+              <td><div class="feat-name">Death benefit — herencia <span style="font-size:.6rem;color:var(--accent2)">▶ click</span></div><div class="feat-sub">¿Qué recibe tu familia?</div></td>
+              <td><span class="partial">~ Solo el balance</span></td>
+              <td><span class="check">✓ Beneficio mejorado</span></td>
+            </tr>
+            <tr class="highlight" onclick="showFeatModal('enfermedad')" style="cursor:pointer">
+              <td><div class="feat-name">Cobertura por enfermedad crónica <span style="font-size:.6rem;color:var(--accent2)">▶ click</span></div><div class="feat-sub">Si no puedes valerte por ti mismo</div></td>
+              <td><span class="cross">✗ No incluido</span></td>
+              <td><span class="check">✓ Nursing Care + Terminal Illness gratis</span></td>
+            </tr>
+            <tr onclick="showFeatModal('social')" style="cursor:pointer">
+              <td><div class="feat-name">Afecta Seguro Social <span style="font-size:.6rem;color:var(--accent2)">▶ click</span></div><div class="feat-sub">85% puede ser gravado</div></td>
+              <td><span class="cross">✗ Sí — intereses cuentan</span></td>
+              <td><span class="check">✓ Diferido — menor impacto</span></td>
+            </tr>
+            <tr class="highlight" onclick="showFeatModal('mercado')" style="cursor:pointer">
+              <td><div class="feat-name">Participación en el mercado <span style="font-size:.6rem;color:var(--accent2)">▶ click</span></div><div class="feat-sub">¿Puede crecer más que el banco?</div></td>
+              <td><span class="cross">✗ Tasa fija del banco</span></td>
+              <td><span class="check">✓ Indexado al S&P 500</span></td>
+            </tr>
+            <tr onclick="showFeatModal('renovacion')" style="cursor:pointer">
+              <td><div class="feat-name">Renovación automática <span style="font-size:.6rem;color:var(--accent2)">▶ click</span></div><div class="feat-sub">¿Tienes que hacer algo?</div></td>
+              <td><span class="partial">~ Renovas cada ciclo</span><br/><span style="font-size:.7rem;color:var(--ink3)">Puedes quedarte sin tasa buena</span></td>
+              <td><span class="check">✓ Crece sin intervención</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- YEAR BY YEAR TABLE -->
+    <div class="year-card">
+      <div class="yc-head">
+        <div class="yc-title">📅 Crecimiento Año por Año</div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <span class="pill pill-green" id="view-toggle-pill">Milestones</span>
+          <button onclick="toggleYearView()" id="view-toggle-btn"
+            style="padding:5px 12px;border-radius:7px;border:1px solid var(--border);
+            background:var(--bg3);color:var(--ink2);font-family:'DM Sans',sans-serif;
+            font-size:.72rem;cursor:pointer;transition:all .2s">
+            Ver todos los años ↓
+          </button>
+        </div>
+      </div>
+      <!-- MILESTONE VIEW (default) -->
+      <div id="year-milestones">
+        <table class="year-table" id="year-table-simple">
+          <thead>
+            <tr>
+              <th style="text-align:left;min-width:60px">Año</th>
+              <th class="cd-col">🏦 CD</th>
+              <th class="ann-col">📈 Annuity</th>
+              <th class="diff-col">✅ Diferencia</th>
+            </tr>
+          </thead>
+          <tbody id="year-tbody-simple"></tbody>
+        </table>
+      </div>
+      <!-- FULL VIEW (hidden by default) -->
+      <div id="year-full" style="display:none;overflow-x:auto">
+        <table class="year-table" id="year-table">
+          <thead>
+            <tr>
+              <th style="text-align:left">Año</th>
+              <th class="cd-col">CD Balance</th>
+              <th class="cd-col">Impuesto/año</th>
+              <th class="ann-col">Annuity Balance</th>
+              <th class="ann-col">Tax si retira</th>
+              <th class="diff-col">Ventaja</th>
+            </tr>
+          </thead>
+          <tbody id="year-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CLOSING -->
+    <div class="closing">
+      <div class="closing-text">
+        La diferencia no es solo el dinero —<br/>
+        es que el banco trabaja para el banco,<br/>
+        <em>y la Annuity trabaja para ti.</em>
+      </div>
+      <div class="closing-sub">
+        Mismo dinero. Mismo nivel de seguridad.<br/>
+        <strong style="color:var(--ink)">Pero con la Annuity: más crecimiento, más beneficios, menos impuestos.</strong>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.5rem">
+      <button class="btn-pdf" onclick="generatePDF()">📄 Generar Reporte PDF</button>
+      <button class="btn-reset" onclick="resetForm()">↺ Nueva comparación</button>
+    </div>
+
+    <div class="disclaimer">
+      <span>⚠️</span>
+      <span>Proyecciones educativas. La tasa de la Annuity es un promedio histórico estimado — los resultados reales varían según el índice S&P 500 y las condiciones del plan. La Annuity tiene períodos de entrega y condiciones específicas. Consulta con un asesor calificado.</span>
+    </div>
+  </div><!-- /results -->
+</div><!-- /wrap -->
+
+<script>
+// -------------------------------------------------------
+// ORIGIN STATE
+// -------------------------------------------------------
+var S_ORIGIN = 'bank';
+
+function setOrigin(type, el) {
+  S_ORIGIN = type;
+  var ids = ['tog-bank', 'tog-rollover'];
+  ids.forEach(function(id) {
+    var t = document.getElementById(id);
+    if (!t) return;
+    t.style.borderColor = 'var(--border)';
+    t.style.background  = 'var(--bg3)';
+    var lbl = t.querySelector('div:nth-child(2)');
+    if (lbl) lbl.style.color = 'var(--ink2)';
+  });
+  el.style.borderColor = type === 'bank' ? 'var(--accent)' : 'var(--accent2)';
+  el.style.background  = type === 'bank' ? 'rgba(0,229,160,.08)' : 'rgba(0,184,217,.08)';
+  var elLbl = el.querySelector('div:nth-child(2)');
+  if (elLbl) elLbl.style.color = type === 'bank' ? 'var(--accent)' : 'var(--accent2)';
+  var pill = document.getElementById('origin-pill');
+  if (pill) {
+    pill.textContent = type === 'bank' ? 'Dinero del banco' : 'Rollover / Calificado';
+    pill.className   = type === 'bank' ? 'pill pill-green'  : 'pill pill-blue';
+  }
+  renderLiquidity();
+}
+
+function renderLiquidity() {
+  var grid = document.getElementById('liquidity-grid');
+  var note = document.getElementById('liquidity-note');
+  if (!grid || !note) return;
+
+  if (S_ORIGIN === 'bank') {
+    grid.innerHTML =
+      '<div style="background:var(--green-bg);border:1.5px solid var(--green-bd);border-radius:11px;padding:1rem">' +
+        '<div style="font-size:.65rem;font-weight:800;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem">Dinero del banco — No calificado</div>' +
+        '<div style="font-size:.79rem;color:var(--ink2);line-height:1.7">' +
+          '<strong style="color:var(--ink)">Tu capital original siempre es tuyo:</strong><br/>' +
+          'Año 1: cargo 8.25% + MVA si retiras<br/>' +
+          'Año 2+: 10% del valor gratis sin cargo<br/>' +
+          'Solo las <strong>ganancias</strong> pagan 10% penalidad IRS antes de 59½<br/>' +
+          'Nursing Care: sin cargo si nursing home 60+ dias<br/>' +
+          'Terminal Illness: sin cargo si diagnostico terminal' +
+        '</div>' +
+      '</div>' +
+      '<div style="background:var(--red-bg);border:1.5px solid var(--red-bd);border-radius:11px;padding:1rem">' +
+        '<div style="font-size:.65rem;font-weight:800;text-transform:uppercase;color:var(--red);margin-bottom:.5rem">CD Bancario</div>' +
+        '<div style="font-size:.79rem;color:var(--ink2);line-height:1.7">' +
+          'Penalidad si rompes el CD antes de vencer<br/>' +
+          'Tipico: 3-6 meses de intereses perdidos<br/>' +
+          'Sin riders de enfermedad ni death benefit<br/>' +
+          '1099: pagas impuesto sobre intereses cada ano<br/>' +
+          'No tienes income garantizado de por vida' +
+        '</div>' +
+      '</div>';
+    note.innerHTML = '<strong style="color:var(--accent)">Ventaja clave:</strong> Con dinero del banco, tu capital original NUNCA paga penalidad IRS — ya pagaste impuestos. Solo las ganancias tienen la restriccion del 10% antes de los 59½.';
+  } else {
+    grid.innerHTML =
+      '<div style="background:rgba(0,184,217,.08);border:1.5px solid rgba(0,184,217,.25);border-radius:11px;padding:1rem">' +
+        '<div style="font-size:.65rem;font-weight:800;text-transform:uppercase;color:var(--accent2);margin-bottom:.5rem">Rollover 401k/IRA — Calificado</div>' +
+        '<div style="font-size:.79rem;color:var(--ink2);line-height:1.7">' +
+          '<strong style="color:var(--ink)">El dinero hereda las reglas del IRS:</strong><br/>' +
+          'Año 1: cargo 8.25% + 10% penalidad IRS + impuesto<br/>' +
+          'Año 2+: 10% gratis aseguradora, pero IRS cobra si antes de 59½<br/>' +
+          'Despues de 59½: solo impuesto ordinario, sin penalidad<br/>' +
+          'Regla 72(t) SEPP: pagos iguales periodicos — sin penalidad<br/>' +
+          'Nursing Care / Terminal Illness: waiver del cargo aseguradora' +
+        '</div>' +
+      '</div>' +
+      '<div style="background:var(--red-bg);border:1.5px solid var(--red-bd);border-radius:11px;padding:1rem">' +
+        '<div style="font-size:.65rem;font-weight:800;text-transform:uppercase;color:var(--red);margin-bottom:.5rem">Doble costo antes de 59½</div>' +
+        '<div style="font-size:.79rem;color:var(--ink2);line-height:1.7">' +
+          '<strong style="color:var(--red)">Aseguradora + IRS pueden cobrar juntos:</strong><br/>' +
+          'Cargo aseguradora: 8.25% año 1 hasta 0% año 10<br/>' +
+          'Penalidad IRS: 10% sobre TODO lo retirado<br/>' +
+          'Impuesto ordinario adicional<br/>' +
+          'Ejemplo: retira $50K puede perder $16K+<br/>' +
+          '<strong style="color:var(--accent)">Por eso el rollover se planifica a largo plazo</strong>' +
+        '</div>' +
+      '</div>';
+    note.innerHTML = '<strong style="color:var(--accent2)">Para el cliente:</strong> El dinero del rollover viene con las reglas del plan original. La Annuity lo sigue protegiendo del mercado, mantiene el tax deferral, y los riders de enfermedad siguen activos. La restriccion de edad la pone el IRS, no nosotros.';
+  }
+}
+
+// -------------------------------------------------------
+// HELPERS
+// -------------------------------------------------------
+const fmt  = n => '$' + Math.round(n).toLocaleString('en-US');
+const fmtK = n => {
+  if (n >= 1000000) return '$' + (n/1000000).toFixed(2).replace(/\.?0+$/,'') + 'M';
+  if (n >= 1000)    return '$' + (n/1000).toFixed(0) + 'K';
+  return fmt(n);
+};
+const fmtPct = n => (n*100).toFixed(1) + '%';
+
+const ANN_RATES = { conservative: 0.035, balanced: 0.065, aggressive: 0.085 };
+const ANN_LABELS = { conservative: '~3.5% anual', balanced: '~6.5% anual', aggressive: '~8.5% anual' };
+
+function getInputs() {
+  return {
+    capital:   Math.max(1000, parseFloat(document.getElementById('capital').value)     || 100000),
+    years:     parseInt(document.getElementById('years').value)                         || 10,
+    cdRate:    parseFloat(document.getElementById('cd-rate').value) / 100              || 0.045,
+    strategy:  document.getElementById('ann-strategy').value                            || 'balanced',
+    taxRate:   parseFloat(document.getElementById('tax-rate').value)                    || 0.22,
+    age:       parseInt(document.getElementById('client-age').value)                    || 55,
+  };
+}
+
+// -------------------------------------------------------
+// CORE CALCULATION
+// -------------------------------------------------------
+function computeData(inp) {
+  const { capital, years, cdRate, strategy, taxRate } = inp;
+  const annRate = ANN_RATES[strategy];
+  const rows = [];
+
+  let cdBal   = capital;
+  let annBal  = capital;
+  let totalCdTax = 0;
+
+  for (let y = 1; y <= years; y++) {
+    // CD: interest taxed each year
+    const cdInterest  = cdBal * cdRate;
+    const cdTaxPaid   = cdInterest * taxRate;
+    const cdNetInterest = cdInterest - cdTaxPaid;
+    cdBal += cdNetInterest;   // after-tax growth
+    totalCdTax += cdTaxPaid;
+
+    // Annuity: grows tax-deferred, no annual tax
+    annBal *= (1 + annRate);
+
+    // Annuity tax if withdrawn this year (deferred until now)
+    const annGain       = annBal - capital;
+    const annTaxIfOut   = annGain * taxRate;
+    const annNetIfOut   = annBal - annTaxIfOut;
+
+    rows.push({
+      year: y,
+      cdBal:        Math.round(cdBal),
+      cdTaxPaid:    Math.round(cdTaxPaid),
+      cdNet:        Math.round(cdBal),            // already after-tax each year
+      annBal:       Math.round(annBal),
+      annTaxIfOut:  Math.round(annTaxIfOut),      // tax only IF they withdraw
+      annNetIfOut:  Math.round(annNetIfOut),
+      diff:         Math.round(annBal - cdBal),   // gross advantage
+      diffNet:      Math.round(annNetIfOut - cdBal),
+    });
+  }
+
+  const last = rows[rows.length - 1];
+  return { rows, last, totalCdTax: Math.round(totalCdTax), annRate, capital };
+}
+
+// -------------------------------------------------------
+// CALCULATE & RENDER
+// -------------------------------------------------------
+function calculate() {
+  const inp = getInputs();
+  const data = computeData(inp);
+  renderResults(inp, data);
+  document.getElementById('results-section').classList.add('show');
+  setTimeout(() => {
+    document.getElementById('results-section').scrollIntoView({behavior:'smooth', block:'start'});
+    animateBars();
+  }, 100);
+}
+
+function liveCalc() {
+  const sec = document.getElementById('results-section');
+  if (sec.classList.contains('show')) calculate();
+}
+
+function renderResults(inp, data) {
+  const { rows, last, totalCdTax, annRate, capital } = data;
+  const { years, cdRate, taxRate, strategy, age } = inp;
+  const retireAge = Math.max(age + 1, 65);
+
+  // ── SUMMARY STRIP ─────────────────────────────────────
+  const cdGain   = last.cdBal - capital;
+  const annGain  = last.annBal - capital;
+  const diffNet  = last.annNetIfOut - last.cdBal;
+  const diffPct  = ((last.annBal / last.cdBal - 1) * 100).toFixed(0);
+
+  document.getElementById('summary-strip').innerHTML = `
+    <div class="summary-box cd">
+      <div class="sb-head">🏦 CD Bancario — ${years} años</div>
+      <div class="sb-body">
+        <div class="sb-main-val">${fmtK(last.cdBal)}</div>
+        <div class="sb-main-lbl">Balance final (ya descontados impuestos anuales)</div>
+        <div class="sb-row"><span class="sb-lbl">Capital inicial</span><span class="sb-val">${fmt(capital)}</span></div>
+        <div class="sb-row"><span class="sb-lbl">Tasa del banco</span><span class="sb-val">${fmtPct(cdRate)}/año</span></div>
+        <div class="sb-row"><span class="sb-lbl">Ganancia bruta</span><span class="sb-val">${fmt(cdGain)}</span></div>
+        <div class="sb-row"><span class="sb-lbl">Total impuestos pagados</span><span class="sb-val" style="color:var(--red)">${fmt(totalCdTax)}</span></div>
+        <div class="sb-row"><span class="sb-lbl">Ganancia neta real</span><span class="sb-val" style="color:var(--red)">${fmt(cdGain - totalCdTax)}</span></div>
+        <div class="win-label cd">⚠️ Impuestos cada año</div>
+      </div>
+    </div>
+
+    <div class="vs-circle">
+      <div class="vs-badge">VS</div>
+      <div class="vs-diff">
+        Annuity<br/>
+        <span style="font-size:.85rem;font-weight:800">+${diffPct}%</span><br/>
+        más crecimiento
+      </div>
+    </div>
+
+    <div class="summary-box ann">
+      <div class="sb-head">📈 Annuity National Life — ${years} años</div>
+      <div class="sb-body">
+        <div class="sb-main-val">${fmtK(last.annBal)}</div>
+        <div class="sb-main-lbl">Balance bruto (impuesto diferido hasta retiro)</div>
+        <div class="sb-row"><span class="sb-lbl">Capital inicial</span><span class="sb-val">${fmt(capital)}</span></div>
+        <div class="sb-row"><span class="sb-lbl">Estrategia</span><span class="sb-val">${ANN_LABELS[strategy]}</span></div>
+        <div class="sb-row"><span class="sb-lbl">Ganancia bruta</span><span class="sb-val">${fmt(annGain)}</span></div>
+        <div class="sb-row"><span class="sb-lbl">Impuesto si retira HOY</span><span class="sb-val" style="color:var(--amber)">${fmt(last.annTaxIfOut)}</span></div>
+        <div class="sb-row"><span class="sb-lbl">Neto si retira HOY</span><span class="sb-val" style="color:var(--accent)">${fmt(last.annNetIfOut)}</span></div>
+        <div class="win-label ann">✓ Ventaja: ${fmt(Math.max(0,diffNet))} más que CD</div>
+      </div>
+    </div>`;
+
+  // ── CHART BARS ────────────────────────────────────────
+  const milestones = rows.filter(r => [5,7,10,15,20,25,30].includes(r.year) && r.year <= years);
+  const maxVal = Math.max(...milestones.map(r => r.annBal), 1);
+  document.getElementById('chart-bars').innerHTML = milestones.map(r => `
+    <div class="chart-bar-row">
+      <div class="cbl">Año ${r.year}</div>
+      <div>
+        <div class="cbt" style="margin-bottom:4px">
+          <div class="cbf" style="width:${(r.cdBal/maxVal*100).toFixed(1)}%;background:var(--red);opacity:.7"
+            data-w="${(r.cdBal/maxVal*100).toFixed(1)}">
+            <span style="color:#fff">${fmtK(r.cdBal)}</span>
+          </div>
+        </div>
+        <div class="cbt">
+          <div class="cbf" style="width:${(r.annBal/maxVal*100).toFixed(1)}%;background:var(--accent)"
+            data-w="${(r.annBal/maxVal*100).toFixed(1)}">
+            <span>${fmtK(r.annBal)}</span>
+          </div>
+        </div>
+      </div>
+      <div class="cbr" style="color:var(--amber)">+${fmtK(r.diff)}</div>
+    </div>`).join('') +
+    `<div style="display:flex;gap:1.2rem;margin-top:.8rem;font-size:.7rem;color:var(--ink3)">
+      <span style="display:flex;align-items:center;gap:.3rem"><span style="width:12px;height:8px;background:var(--red);border-radius:2px;opacity:.7;flex-shrink:0"></span>CD Bancario</span>
+      <span style="display:flex;align-items:center;gap:.3rem"><span style="width:12px;height:8px;background:var(--accent);border-radius:2px;flex-shrink:0"></span>Annuity National Life</span>
+    </div>`;
+
+  // ── YEAR TABLE ────────────────────────────────────────
+  const milestoneYears = new Set([5,7,10,15,20,25,30]);
+  // Full year table
+  document.getElementById('year-tbody').innerHTML = rows.map(r => `
+    <tr class="${milestoneYears.has(r.year) ? 'milestone' : ''}">
+      <td>${r.year}${milestoneYears.has(r.year) ? ' ⭐' : ''}</td>
+      <td class="cd-col">${fmt(r.cdBal)}</td>
+      <td class="cd-col" style="color:var(--red)">${fmt(r.cdTaxPaid)}</td>
+      <td class="ann-col">${fmt(r.annBal)}</td>
+      <td style="color:var(--amber);font-size:.75rem">${fmt(r.annTaxIfOut)}</td>
+      <td class="diff-col">+${fmt(r.diff)}</td>
+    </tr>`).join('');
+
+  // Milestone table (simple, 3 cols)
+  var milestoneRows = rows.filter(function(r) { return milestoneYears.has(r.year); });
+  var simpleTbody = document.getElementById('year-tbody-simple');
+  if (simpleTbody) {
+    simpleTbody.innerHTML = milestoneRows.map(function(r) {
+      var pct = ((r.annBal/r.cdBal - 1)*100).toFixed(0);
+      return '<tr style="background:' + (r.year===milestoneRows[milestoneRows.length-1].year?'rgba(0,229,160,.06)':'') + '">' +
+        '<td style="font-weight:700">Año ' + r.year + '</td>' +
+        '<td class="cd-col" style="font-size:.85rem">' + fmt(r.cdBal) + '<div style="font-size:.65rem;color:var(--red)">Pagó ' + fmt(r.cdTaxPaid) + '/año</div></td>' +
+        '<td class="ann-col" style="font-size:.85rem">' + fmt(r.annBal) + '<div style="font-size:.65rem;color:var(--amber)">Tax si retira: ' + fmt(r.annTaxIfOut) + '</div></td>' +
+        '<td class="diff-col" style="font-weight:700;font-size:.92rem">+' + fmt(r.diff) + '<div style="font-size:.65rem;color:var(--accent)">+' + pct + '% más</div></td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  // Store for PDF
+  window._calcData = { inp, data };
+}
+
+function animateBars() {
+  document.querySelectorAll('.cbf').forEach(el => {
+    const w = el.dataset.w || el.style.width;
+    el.style.width = '0%';
+    setTimeout(() => el.style.width = (w.includes('%') ? w : w+'%'), 50);
+  });
+}
+
+// -------------------------------------------------------
+// PDF
+// -------------------------------------------------------
+function generatePDF() {
+  const cd = window._calcData;
+  if (!cd) return;
+  const { inp, data } = cd;
+  const { rows, last, totalCdTax, annRate, capital } = data;
+  const { years, cdRate, taxRate, strategy, age } = inp;
+  const date = new Date().toLocaleDateString('es-US',{year:'numeric',month:'long',day:'numeric'});
+  const diffNet = last.annNetIfOut - last.cdBal;
+  const clientName = document.getElementById('client-name')?.value?.trim() || 'Cliente';
+  const originLabel = (typeof S_ORIGIN !== 'undefined' && S_ORIGIN === 'rollover')
+    ? 'Rollover / Calificado (401k, IRA)'
+    : 'Dinero del banco (post-tax)';
+  const stdBase10 = (inp.capital * 1.25) + (inp.capital * 0.10 * 10);
+  const noBase10  = inp.capital + (inp.capital * 0.10 * 10);
+  const stdIncome = Math.round(stdBase10 * 0.0565);
+  const noIncome  = Math.round(noBase10  * 0.0565);
+  const stdDoubler = stdIncome * 2;
+  const stdBase10_start = Math.round(inp.capital * 1.25);
+  const liquidityNote = 'Free withdrawal 10% del valor acumulado por año a partir del año 2 (sin cargo ni MVA). Nursing Care Rider y Terminal Illness Rider incluidos sin costo. Si retira antes de los 59½ pueden aplicar penalidades del IRS.';
+
+  const milestoneYears = new Set([5,7,10,15,20,25,30]);
+  const rowsHTML = rows.filter(r => milestoneYears.has(r.year)).map(r => {
+    const pct = ((r.annBal/r.cdBal-1)*100).toFixed(0);
+    return '<tr class="ms">' +
+      '<td>Año ' + r.year + ' ⭐</td>' +
+      '<td class="cd-c">' + fmt(r.cdBal) + '<div style="font-size:6pt;color:#9a9088">Imp: ' + fmt(r.cdTaxPaid) + '/año</div></td>' +
+      '<td class="cd-c" style="color:#b84040">' + fmt(r.cdTaxPaid) + '</td>' +
+      '<td class="ann-c">' + fmt(r.annBal) + '</td>' +
+      '<td style="color:#b06020;font-size:7.5pt">' + fmt(r.annTaxIfOut) + '</td>' +
+      '<td class="diff-c">+' + fmt(r.diff) + '<div style="font-size:6pt;color:#1a6b3c">+' + pct + '% más</div></td>' +
+    '</tr>';
+  }).join('');
+
+  const html = `<!DOCTYPE html><html lang="es"><head>
+<meta charset="UTF-8"/>
+<title>CD vs Annuity — ${clientName}</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;color:#1a1714;background:#fff;font-size:8pt;line-height:1.4}
+@page{margin:8mm 12mm;size:letter}
+.hd{background:#1a6b3c;color:#fff;padding:14px 18px 11px;display:flex;justify-content:space-between;align-items:flex-start}
+.logo{font-family:'Cormorant Garamond',serif;font-size:13pt;font-weight:900}
+.logo em{color:rgba(255,255,255,.6);font-style:normal}
+.hd-right{text-align:right}
+.headline{font-family:'Cormorant Garamond',serif;font-size:14pt;font-weight:900;color:#fff;line-height:1.1}
+.headline em{color:rgba(255,255,255,.65);font-style:italic}
+.hd-sub{font-size:6pt;color:rgba(255,255,255,.65);margin-top:3px}
+.hd-date{font-size:6pt;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.06em}
+.kpi{background:#165830;display:grid;grid-template-columns:repeat(4,1fr)}
+.ki{padding:6px 10px;border-right:1px solid rgba(255,255,255,.12)}
+.ki:last-child{border-right:none}
+.kl{font-size:5pt;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.5);margin-bottom:2px}
+.kv{font-family:'DM Mono',monospace;font-size:10pt;font-weight:500;color:#fff}
+.kn{font-size:5pt;color:rgba(255,255,255,.4);margin-top:1px}
+.body{padding:10px 18px 8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px}
+.sl{font-size:5pt;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#1a6b3c;margin-bottom:5px;margin-top:8px;display:flex;align-items:center;gap:4px}
+.sl::before{content:'';width:12px;height:2px;background:#1a6b3c;border-radius:1px;flex-shrink:0}
+.sl:first-child{margin-top:0}
+.box{border-radius:7px;overflow:hidden}
+.box.cd{background:rgba(184,64,64,.06);border:1px solid rgba(184,64,64,.2)}
+.box.ann{background:#e8f5ee;border:1px solid #b3d9c4}
+.bh{padding:4px 8px;font-size:5.5pt;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.box.cd .bh{color:#b84040;border-bottom:1px solid rgba(184,64,64,.15)}
+.box.ann .bh{color:#1a6b3c;border-bottom:1px solid #b3d9c4}
+.bb{padding:5px 8px}
+.bv{font-family:'DM Mono',monospace;font-size:10.5pt;font-weight:600;line-height:1}
+.box.cd .bv{color:#b84040}.box.ann .bv{color:#1a6b3c}
+.bsub{font-size:5pt;color:#9a9088;margin-bottom:3px}
+.br{display:flex;justify-content:space-between;font-size:6.5pt;padding:1.5px 0;border-bottom:1px dashed rgba(0,0,0,.07)}
+.br:last-child{border-bottom:none}
+.bl{color:#9a9088}.bval{font-family:'DM Mono',monospace;font-weight:600}
+/* FEATURES - 2 col layout */
+.ft{width:100%;border-collapse:collapse;font-size:6.5pt;margin-bottom:8px}
+.ft th{padding:3px 6px;font-size:5pt;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#9a9088;background:#f5f2ee;border-bottom:1px solid #e0dbd5}
+.ft td{padding:4px 6px;border-bottom:1px solid #f0ece4;vertical-align:middle}
+.ft td:not(:first-child){text-align:center;white-space:nowrap}
+.ft tr:nth-child(even){background:#faf8f5}
+.fn{font-size:6.5pt;font-weight:500;color:#1a1714}
+.fs{font-size:5pt;color:#9a9088}
+.ck{color:#1a6b3c;font-weight:700}
+.cx{color:#b84040}.cp{color:#b06020}
+/* GLIR */
+.gc{border-radius:7px;padding:6px 9px}
+.gc.std{background:#e8f5ee;border:1px solid #b3d9c4}
+.gc.noc{background:#f8f6f2;border:1px solid #e0dbd5}
+.gt{font-size:5.5pt;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.gc.std .gt{color:#1a6b3c}.gc.noc .gt{color:#9a9088}
+.gr{display:flex;justify-content:space-between;font-size:6.5pt;padding:1.5px 0;border-bottom:1px dashed rgba(0,0,0,.07)}
+.gr:last-child{border-bottom:none}
+.grk{color:#9a9088}.grv{font-family:'DM Mono',monospace;font-weight:600}
+.gc.std .grv{color:#1a6b3c}
+/* MILESTONE TABLE */
+.mt{width:100%;border-collapse:collapse;font-size:6.5pt;margin-bottom:8px}
+.mt th{padding:4px 7px;font-size:5pt;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#9a9088;background:#f5f2ee;border-bottom:1px solid #e0dbd5;text-align:right}
+.mt th:first-child{text-align:left}
+.mt td{padding:4px 7px;border-bottom:1px solid #f0ece4;text-align:right;font-family:'DM Mono',monospace}
+.mt td:first-child{text-align:left;font-family:'DM Sans',sans-serif;font-weight:600}
+.mt tr.ms{background:#e8f5ee}
+.cd-c{color:#b84040}.ann-c{color:#1a6b3c}.diff-c{color:#b06020;font-weight:700}
+/* QUOTE */
+.fq{background:#1a1714;color:#fff;border-radius:8px;padding:9px 14px;text-align:center;margin:7px 0}
+.fq-t{font-family:'Cormorant Garamond',serif;font-size:10pt;font-weight:900;line-height:1.25}
+.fq-t em{color:rgba(255,255,255,.6);font-style:italic}
+.fq-s{font-size:6pt;color:rgba(255,255,255,.55);margin-top:3px}
+.fq-s strong{color:#fff}
+.disc{background:#fff8f0;border:1px solid #f0d8a8;border-radius:6px;padding:4px 7px;font-size:5.5pt;color:#9a9088;line-height:1.4;margin-top:5px}
+.footer{display:flex;justify-content:space-between;padding:5px 18px;border-top:1px solid #e0dbd5;font-size:5.5pt;color:#9a9088;margin-top:3px}
+.flogo{font-family:'Cormorant Garamond',serif;font-size:7.5pt;font-weight:700;color:#1a6b3c}
+</style></head><body>
+
+<div class="hd">
+  <div>
+    <div class="logo">True<em>mate</em> Insurance Financial</div>
+    <div class="headline" style="margin-top:5px">${clientName},<br/><em>esto es lo que tu dinero puede hacer.</em></div>
+    <div class="hd-sub">Capital: ${fmtK(capital)} · ${years} años · CD ${fmtPct(cdRate)} vs Annuity ${ANN_LABELS[strategy]} · Bracket ${(taxRate*100).toFixed(0)}%</div>
+  </div>
+  <div class="hd-right">
+    <div class="hd-date">${date}</div>
+    <div style="font-size:5.5pt;color:rgba(255,255,255,.5);margin-top:4px;text-transform:uppercase;letter-spacing:.06em">CD vs Annuity · Confidencial</div>
+    <div style="margin-top:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:3px 8px;font-size:5.5pt;font-weight:700;text-transform:uppercase;color:#fff">National Life Group A+</div>
+  </div>
+</div>
+
+<div class="kpi">
+  <div class="ki"><div class="kl">Capital Inicial</div><div class="kv">${fmtK(capital)}</div></div>
+  <div class="ki"><div class="kl">CD en ${years} años</div><div class="kv" style="color:rgba(255,120,120,.9)">${fmtK(last.cdBal)}</div><div class="kn">Tras impuestos anuales</div></div>
+  <div class="ki"><div class="kl">Annuity en ${years} años</div><div class="kv">${fmtK(last.annBal)}</div><div class="kn">Tax diferido</div></div>
+  <div class="ki"><div class="kl">Ventaja Annuity</div><div class="kv">+${fmtK(last.diff)}</div><div class="kn">${(((last.annBal/last.cdBal)-1)*100).toFixed(0)}% más que CD</div></div>
+</div>
+
+<div class="body">
+
+<div class="sl">Resumen Comparativo</div>
+<div class="grid2">
+  <div class="box cd">
+    <div class="bh">🏦 CD Bancario — ${years} años</div>
+    <div class="bb">
+      <div class="bv">${fmtK(last.cdBal)}</div>
+      <div class="bsub">Después de impuestos cada año</div>
+      <div class="br"><span class="bl">Tasa banco</span><span class="bval">${fmtPct(cdRate)}/año</span></div>
+      <div class="br"><span class="bl">Ganancia bruta</span><span class="bval">${fmt(last.cdBal-capital)}</span></div>
+      <div class="br"><span class="bl">Total impuestos pagados</span><span class="bval" style="color:#b84040">${fmt(totalCdTax)}</span></div>
+      <div class="br"><span class="bl">Ganancia neta real</span><span class="bval" style="color:#b84040">${fmt(last.cdBal-capital-totalCdTax)}</span></div>
+    </div>
+  </div>
+  <div class="box ann">
+    <div class="bh">📈 Annuity National Life — ${years} años</div>
+    <div class="bb">
+      <div class="bv">${fmtK(last.annBal)}</div>
+      <div class="bsub">Tax diferido hasta retiro</div>
+      <div class="br"><span class="bl">Estrategia</span><span class="bval">${ANN_LABELS[strategy]}</span></div>
+      <div class="br"><span class="bl">Ganancia bruta</span><span class="bval">${fmt(last.annBal-capital)}</span></div>
+      <div class="br"><span class="bl">Tax si retira hoy</span><span class="bval" style="color:#b06020">${fmt(last.annTaxIfOut)}</span></div>
+      <div class="br"><span class="bl">Neto si retira hoy</span><span class="bval" style="color:#1a6b3c">${fmt(last.annNetIfOut)}</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="grid2" style="gap:6px;margin-bottom:8px">
+  <!-- FEATURES LEFT COL -->
+  <div>
+    <div class="sl">¿Qué más incluye la Annuity?</div>
+    <table class="ft">
+      <thead><tr><th style="text-align:left">Característica</th><th>🏦 CD</th><th>📈 Annuity</th></tr></thead>
+      <tbody>
+        <tr><td><div class="fn">Impuesto intereses</div><div class="fs">¿Cuándo pagas?</div></td><td><span class="cx">✗ Cada año</span></td><td><span class="ck">✓ Al retirar</span></td></tr>
+        <tr><td><div class="fn">Riesgo de pérdida</div></td><td><span class="ck">✓ FDIC</span></td><td><span class="ck">✓ Piso 0%</span></td></tr>
+        <tr><td><div class="fn">Income de por vida</div></td><td><span class="cx">✗ No</span></td><td><span class="ck">✓ Rider</span></td></tr>
+        <tr><td><div class="fn">Death benefit</div></td><td><span class="cp">~ Balance</span></td><td><span class="ck">✓ Mejorado</span></td></tr>
+        <tr><td><div class="fn">Enf. crónica/terminal</div></td><td><span class="cx">✗ No</span></td><td><span class="ck">✓ Gratis</span></td></tr>
+        <tr><td><div class="fn">Afecta Seg. Social</div></td><td><span class="cx">✗ Sí</span></td><td><span class="ck">✓ Menor</span></td></tr>
+        <tr><td><div class="fn">Mercado S&P 500</div></td><td><span class="cx">✗ Fija</span></td><td><span class="ck">✓ Indexado</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- GLIR RIGHT COL -->
+  <div>
+    <div class="sl">GLIR — Income Garantizado de por Vida</div>
+    <div class="gc std" style="margin-bottom:5px">
+      <div class="gt">🥇 Standard GLIR — 25% Bonus + 1% cargo/año</div>
+      <div class="gr"><span class="grk">Capital inicial</span><span class="grv">${fmt(capital)}</span></div>
+      <div class="gr"><span class="grk">Benefit Base inicio (+25%)</span><span class="grv">${fmt(stdBase10_start)}</span></div>
+      <div class="gr"><span class="grk">Benefit Base año 10</span><span class="grv">${fmt(stdBase10)}</span></div>
+      <div class="gr"><span class="grk">Income anual garantizado</span><span class="grv" style="font-size:8pt">${fmt(stdIncome)}/año</span></div>
+      <div class="gr"><span class="grk" style="color:#b84040">Income Doubler (enfermedad)</span><span class="grv" style="color:#b84040">${fmt(stdDoubler)}/año × 5</span></div>
+    </div>
+    <div class="gc noc">
+      <div class="gt">No-Charge GLIR — Sin bonus, sin cargo</div>
+      <div class="gr"><span class="grk">Benefit Base año 10</span><span class="grv">${fmt(noBase10)}</span></div>
+      <div class="gr"><span class="grk">Income anual garantizado</span><span class="grv" style="font-size:8pt">${fmt(noIncome)}/año</span></div>
+      <div class="gr"><span class="grk">Cargo adicional</span><span class="grv">$0</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="sl">Crecimiento en Años Clave</div>
+<table class="mt">
+  <thead><tr>
+    <th style="text-align:left">Año</th>
+    <th class="cd-c">CD Balance</th>
+    <th class="cd-c">Imp. Pagado</th>
+    <th class="ann-c">Annuity</th>
+    <th class="ann-c">Tax si retira</th>
+    <th class="diff-c">Ventaja</th>
+  </tr></thead>
+  <tbody>${rowsHTML}</tbody>
+</table>
+
+<div class="fq">
+  <div class="fq-t">La diferencia no es solo el dinero — <em>es que la Annuity trabaja para ti, no para el banco.</em></div>
+  <div class="fq-s">Mismo capital · Mismo nivel de seguridad · Más crecimiento · Más beneficios · Menos impuestos &nbsp;·&nbsp; <strong>National Life Group A+</strong></div>
+</div>
+
+<div class="disc">⚠️ Proyecciones educativas basadas en tasas históricas promedio. No garantizadas. La Annuity tiene períodos de entrega y condiciones específicas. Consulta con un asesor calificado.</div>
+
+</div>
+<div class="footer">
+  <div class="flogo">TrueMate Insurance Financial — National Life Group</div>
+  <div>gregorio.navarro@truemategroup.com · +1 (484) 456-9465 · Winter Garden, FL 34787</div>
+</div>
+
+</body></html>`;
+
+  const win = window.open('','_blank');
+  if (!win) { alert('Permite ventanas emergentes para generar el PDF'); return; }
+  win.document.write(html);
+  win.document.close();
+  setTimeout(() => win.print(), 1000);
+}
+
+// -------------------------------------------------------
+// YEAR TABLE TOGGLE
+// -------------------------------------------------------
+var yearViewExpanded = false;
+function toggleYearView() {
+  yearViewExpanded = !yearViewExpanded;
+  var full = document.getElementById('year-full');
+  var miles = document.getElementById('year-milestones');
+  var btn = document.getElementById('view-toggle-btn');
+  var pill = document.getElementById('view-toggle-pill');
+  if (yearViewExpanded) {
+    full.style.display = 'block';
+    miles.style.display = 'none';
+    btn.textContent = 'Ver milestones ↑';
+    if (pill) pill.textContent = 'Todos los años';
+  } else {
+    full.style.display = 'none';
+    miles.style.display = 'block';
+    btn.textContent = 'Ver todos los años ↓';
+    if (pill) pill.textContent = 'Milestones';
+  }
+}
+
+// -------------------------------------------------------
+// FEATURE MODAL
+// -------------------------------------------------------
+var FEAT_DATA = {
+  impuesto: {
+    title: '💸 Impuesto sobre intereses',
+    cd: 'El banco te paga intereses cada año — y el IRS quiere su parte cada año. Recibes un formulario 1099 y tienes que declarar esos intereses como ingreso aunque no hayas retirado nada. Si estás en el bracket del 22%, el banco te paga 4.5% pero el IRS se lleva el 22% de eso — tu ganancia real es solo ~3.5%.',
+    ann: 'La Annuity crece con tax deferral: el dinero crece y el IRS no toca nada hasta que tú decidas retirar. Puedes dejar que crezca 10, 15, 20 años sin pagar impuesto sobre las ganancias. Cuando retires, lo haces en jubilación — probablemente en un bracket más bajo.',
+    frase: '"El banco te paga intereses, pero el IRS te cobra cada diciembre. Con la Annuity, el IRS espera hasta que tú estés listo."'
+  },
+  riesgo: {
+    title: '🛡️ Riesgo de pérdida — FDIC vs Piso 0%',
+    cd: 'El FDIC (Federal Deposit Insurance Corporation) garantiza hasta $250,000 por banco si el banco quiebra. Es una garantía del gobierno federal. Pero si el banco está sano — y casi siempre lo está — tu tasa puede bajar cuando el CD vence y las tasas del mercado hayan caído. El FDIC protege si el banco quiebra, no si las tasas bajan.',
+    ann: 'El Piso 0% es una estructura del contrato de la Annuity: tu dinero está indexado al S&P 500, pero con un límite inferior de 0%. Si el S&P 500 sube 15% — tú participas (hasta el cap o participation rate). Si el S&P 500 cae 30% — tú ganas 0%. Tu balance nunca baja. No es una garantía del gobierno, es una garantía contractual de National Life (calificación A+).',
+    frase: '"El FDIC te protege si el banco quiebra — algo que casi nunca pasa. El Piso 0% te protege si el mercado cae — algo que pasa regularmente."'
+  },
+  income: {
+    title: '🏖️ Income garantizado de por vida',
+    cd: 'Cuando el CD vence, recibes tu dinero de vuelta con intereses. Pero no hay ningún mecanismo que te garantice pagos mensuales para siempre. Si vives más de lo esperado y gastas el capital, se acaba. El CD no puede prometerte que nunca te quedarás sin dinero.',
+    ann: 'Con el GLIR (Guaranteed Lifetime Income Rider) de National Life, activas un "sueldo mensual" que dura exactamente lo mismo que tú — de por vida. Si vives hasta los 95 o los 100, los pagos continúan aunque tu balance llegue a cero. Es la única forma de garantizar que nunca te quedes sin dinero.',
+    frase: '"¿Cuántos años vas a vivir en retiro? Nadie lo sabe. La Annuity con income rider es la única herramienta que cubre cualquier escenario."'
+  },
+  death: {
+    title: '🏛️ Death benefit — ¿Qué recibe tu familia?',
+    cd: 'Si falleces con un CD activo, tu familia recibe el balance que queda. Eso es todo. El dinero pasa por tu patrimonio, puede quedar atrapado en probate (proceso legal), y los herederos pueden esperar meses para recibirlo.',
+    ann: 'Con la Annuity, tus beneficiarios designados reciben el valor acumulado directamente — sin withdrawal charges si estás dentro del período de surrender, sin probate, sin demoras. Se paga directamente al beneficiario nombrado en el contrato.',
+    frase: '"Con el CD, tu familia espera el proceso legal. Con la Annuity, el beneficiario recibe el dinero directamente — sin cortes, sin abogados."'
+  },
+  enfermedad: {
+    title: '🏥 Cobertura por enfermedad — Income Driver 10',
+    cd: 'El CD no tiene ningún mecanismo de protección si te enfermas. Si necesitas dinero antes de que venza, pagas la penalidad del banco (típicamente 3-6 meses de intereses) sin importar tu situación médica.',
+    ann: 'El Income Driver 10 de National Life incluye gratis: (1) Nursing Care Rider — si estás hospitalizado o en nursing home 60+ días consecutivos, los cargos de retiro se eliminan. (2) Terminal Illness Rider — si un médico certifica que tienes menos de 12 meses de vida, puedes retirar hasta $250,000 sin cargo. (3) Income Doubler — si no puedes realizar 2 de 6 actividades de vida diaria, tu income mensual se duplica por 5 años.',
+    frase: '"Cuando más necesitas el dinero — cuando estás enfermo — el banco te cobra igual. National Life te abre la puerta."'
+  },
+  social: {
+    title: '🇺🇸 Afecta Seguro Social',
+    cd: 'Los intereses que ganas en el CD se cuentan como ingreso en tu declaración de impuestos. Si ese ingreso sube tu total por encima de ciertos límites, hasta el 85% de tu Seguro Social se vuelve gravable. Muchos retirados se sorprenden cuando ven que sus beneficios del Seguro Social aparecen en su factura de impuestos.',
+    ann: 'Con la Annuity, el dinero crece con tax deferral — no aparece como ingreso hasta que lo retiras. Esto te da más control sobre cuánto ingreso declaras cada año, lo que puede reducir o eliminar el impacto en tu Seguro Social. Una estrategia bien planificada puede ahorrarte miles de dólares al año.',
+    frase: '"El CD puede hacerte pagar impuestos sobre tu Seguro Social. La Annuity te da control sobre tu ingreso — y sobre lo que le das al IRS."'
+  },
+  mercado: {
+    title: '📈 Participación en el mercado — S&P 500',
+    cd: 'El CD tiene una tasa fija que negocias al abrirlo — digamos 4.5%. Eso es todo lo que puedes ganar. Si el S&P 500 sube 25% ese año, tú no participas. La tasa está fija.',
+    ann: 'La Annuity indexada de National Life te conecta al S&P 500 sin riesgo de pérdida. Con el Performance Trigger: si el S&P 500 termina el año igual o arriba (cualquier cantidad), ganas la tasa fija de 6.5%. Con el Point-to-Point: participas en un porcentaje de la ganancia hasta un cap. Si el índice cae, ganas 0% — pero nunca pierdes.',
+    frase: '"El banco te da 4.5% fijo. La Annuity te conecta al S&P 500 con protección total hacia abajo. Si el mercado sube, tú subes. Si cae, tú no caes."'
+  },
+  renovacion: {
+    title: '🔄 Renovación automática — ¿Qué pasa cuando vence?',
+    cd: 'Cuando el CD vence, tienes una ventana corta (típicamente 7-10 días) para decidir qué hacer. Si no actúas, el banco lo renueva automáticamente a la tasa actual — que puede ser mucho más baja. Muchos clientes pierden por años la oportunidad de una mejor tasa porque no estuvieron atentos.',
+    ann: 'La Annuity sigue creciendo sin que tengas que hacer nada. No hay fechas de vencimiento, no hay ventanas de acción, no hay riesgo de renovación a tasa baja. El dinero sigue trabajando indexado al mercado con tu piso de 0%, año tras año, automáticamente.',
+    frase: '"¿Cuántos clientes pierden dinero porque no actuaron a tiempo cuando venció el CD? Con la Annuity, el tiempo trabaja para ti — no contra ti."'
+  }
+};
+
+function showFeatModal(key) {
+  var data = FEAT_DATA[key];
+  if (!data) return;
+  var bg = document.getElementById('feat-modal-bg');
+  if (!bg) {
+    bg = document.createElement('div');
+    bg.id = 'feat-modal-bg';
+    bg.style.cssText = 'position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1rem';
+    bg.onclick = function(e){ if(e.target===bg) closeFeatModal(); };
+    document.body.appendChild(bg);
+  }
+  bg.innerHTML =
+    '<div style="background:var(--bg2);border:1px solid var(--border2);border-radius:18px;max-width:540px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.6)">' +
+    '<div style="padding:1.2rem 1.4rem .8rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem">' +
+    '<div style="font-family:Georgia,serif;font-size:1.2rem;font-weight:900">' + data.title + '</div>' +
+    '<div onclick="closeFeatModal()" style="width:28px;height:28px;border-radius:50%;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.85rem;color:var(--ink2);flex-shrink:0">✕</div>' +
+    '</div>' +
+    '<div style="padding:1.1rem 1.4rem 1.4rem">' +
+    '<div style="margin-bottom:.9rem">' +
+    '<div style="font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--red);margin-bottom:.4rem">🏦 CD Bancario</div>' +
+    '<div style="font-size:.83rem;color:var(--ink2);line-height:1.65;background:var(--red-bg);border:1px solid var(--red-bd);border-radius:9px;padding:.8rem">' + data.cd + '</div>' +
+    '</div>' +
+    '<div style="margin-bottom:.9rem">' +
+    '<div style="font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:.4rem">📈 Annuity National Life</div>' +
+    '<div style="font-size:.83rem;color:var(--ink2);line-height:1.65;background:var(--green-bg);border:1px solid var(--green-bd);border-radius:9px;padding:.8rem">' + data.ann + '</div>' +
+    '</div>' +
+    '<div style="background:rgba(240,160,48,.08);border:1px solid rgba(240,160,48,.25);border-radius:9px;padding:.8rem;font-size:.82rem;color:var(--amber);line-height:1.5;font-style:italic">' +
+    '<strong style="font-style:normal;font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:.3rem">Frase para el cliente:</strong>' +
+    data.frase +
+    '</div>' +
+    '</div>' +
+    '</div>';
+  bg.style.display = 'flex';
+  document.addEventListener('keydown', closeFeatOnEsc);
+}
+
+function closeFeatModal() {
+  var bg = document.getElementById('feat-modal-bg');
+  if (bg) bg.style.display = 'none';
+  document.removeEventListener('keydown', closeFeatOnEsc);
+}
+
+function closeFeatOnEsc(e) { if (e.key === 'Escape') closeFeatModal(); }
+
+// -------------------------------------------------------
+// RESET
+// -------------------------------------------------------
+function resetForm() {
+  document.getElementById('results-section').classList.remove('show');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// -------------------------------------------------------
+// THEME
+// -------------------------------------------------------
+function toggleTheme() {
+  const isDark = !document.body.classList.contains('light');
+  document.body.classList.toggle('light', isDark);
+  document.getElementById('theme-btn').textContent = isDark ? '☀️' : '🌙';
+  localStorage.setItem('tm-cd-theme', isDark ? 'light' : 'dark');
+}
+(function(){
+  const s = localStorage.getItem('tm-cd-theme');
+  if (s==='light'){
+    document.body.classList.add('light');
+    setTimeout(()=>{ const t=document.getElementById('theme-btn'); if(t) t.textContent='☀️'; },50);
+  }
+})();
+
+// Auto-calculate on load
+window.addEventListener('load', function() {
+  var bankBtn = document.getElementById('tog-bank');
+  if (bankBtn) setOrigin('bank', bankBtn);
+  calculate();
+});
+</script>
+</body>
+</html>
